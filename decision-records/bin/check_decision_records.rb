@@ -68,6 +68,6 @@ elsif errors.empty?
   puts "#{warnings.size} warning(s) in #{checked}, and no errors."
 else
   warn "#{errors.size} error(s) and #{warnings.size} warning(s) in #{checked}. " \
-       "See https://github.com/powerhome/rfcs/pull/240 for the format."
+       "See https://github.com/powerhome/rfcs/blob/main/0110-decision-records.md for the format."
   exit 1
 end
