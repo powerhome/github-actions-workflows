@@ -1,0 +1,58 @@
+---
+name: Argo CD review app check
+description: >-
+  Waits until Argo CD reports the PR's review app as synced and healthy at the
+  PR head commit. Passes right away for PRs without the review label, so it can
+  be a required check.
+inputs:
+  label:
+    description: PR label that creates a review app.
+    default: review
+  context:
+    description: Commit status Argo CD Notifications posts for review apps.
+    default: argocd/review
+  timeout-minutes:
+    description: Fail if the review app is not up by then.
+    default: "30"
+  failure-grace-minutes:
+    description: >-
+      Fail once the status has stayed "failure" this long. A failure can clear
+      by itself, for example while CI is still pushing the image.
+    default: "10"
+  token:
+    description: Token that can read commit statuses.
+    default: ${{ github.token }}
+runs:
+  using: composite
+  steps:
+    - name: Wait for the review app
+      if: contains(github.event.pull_request.labels.*.name, inputs.label)
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        SHA: ${{ github.event.pull_request.head.sha }}
+        CONTEXT: ${{ inputs.context }}
+        TIMEOUT: ${{ inputs.timeout-minutes }}
+        GRACE: ${{ inputs.failure-grace-minutes }}
+      run: |
+        deadline=$(( $(date +%s) + TIMEOUT * 60 )); failing_since=
+        while [ "$(date +%s)" -lt "$deadline" ]; do
+          # Newest first: the first match is the current state.
+          status=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/statuses" \
+            --jq "[.[] | select(.context == \"$CONTEXT\")][0] // {} | [.state // \"none\", .target_url // \"\"] | @tsv")
+          IFS=$'\t' read -r state url <<<"$status"
+          case "$state" in
+            success) echo "Review app is up at $SHA: $url"; exit 0 ;;
+            failure|error)
+              failing_since=${failing_since:-$(date +%s)}
+              if [ $(( $(date +%s) - failing_since )) -ge $(( GRACE * 60 )) ]; then
+                echo "::error::Review app is not up at $SHA after ${GRACE}m of failure. The PR comment says why; Argo CD: $url"
+                exit 1
+              fi ;;
+            *) failing_since= ;;
+          esac
+          echo "Waiting for $CONTEXT on $SHA (now: $state)"
+          sleep 20
+        done
+        echo "::error::Timed out after ${TIMEOUT}m waiting for $CONTEXT on $SHA."
+        exit 1
