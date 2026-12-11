@@ -22,7 +22,7 @@ jobs:
     name: Review app synced
     runs-on: ubuntu-latest
     steps:
-      - uses: powerhome/github-actions-workflows/argo-review-check@main
+      - uses: powerhome/github-actions-workflows/pac/argo-review-check@main
 ```
 
 Then make "Review app synced" a required status check in the branch protection rule.
