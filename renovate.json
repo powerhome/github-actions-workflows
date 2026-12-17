@@ -1,19 +1,11 @@
 {
   "extends": ["github>powerhome/renovate-config", "group:allNonMajor"],
+  "automerge": false,
   "lockFileMaintenance": {
-    "enabled": true,
-    "automerge": true
+    "enabled": true
   },
   "labels": ["dependencies"],
   "packageRules": [
-    {
-      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
-      "automerge": true
-    },
-    {
-      "matchDepTypes": ["devDependencies"],
-      "automerge": true
-    },
     {
       "matchPackageNames": ["rubocop"],
       "allowedVersions": "< 1.45.0"

@@ -1,6 +1,6 @@
 # License Compliance
 
-Validade the liceses included in a project following the allowed licenses in [Power's OSS Guide](https://github.com/powerhome/oss-guide).
+Validate the licenses included in a project following the allowed licenses in [Power's OSS Guide](https://github.com/powerhome/oss-guide).
 
 ## Installation 🛠
 
@@ -14,7 +14,7 @@ on:
 
 jobs:
   license-compliance:
-    uses: powerhome/github-actions-workflows/.github/workflows/ruby-gem.yml@main
+    uses: powerhome/github-actions-workflows/.github/workflows/license-compliance.yml@<pinned-commit-sha>
     with:
       workdir: "${{ inputs.workdir }}"
 ```

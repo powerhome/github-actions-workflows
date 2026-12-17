@@ -22,7 +22,7 @@ on:
 
 jobs:
   js:
-    uses: powerhome/github-actions-workflows/.github/workflows/yarn-package.yml@main
+    uses: powerhome/github-actions-workflows/.github/workflows/yarn-package.yml@<pinned-commit-sha>
     with:
       package: ${{ github.workflow }}
     secrets: inherit
