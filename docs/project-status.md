@@ -40,7 +40,7 @@ permissions: {}
 
 jobs:
   project:
-    uses: powerhome/github-actions-workflows/.github/workflows/project-status.yml@main
+    uses: powerhome/github-actions-workflows/.github/workflows/project-status.yml@<pinned-commit-sha>
     with:
       project-owner: powerhome
       project-number: 18

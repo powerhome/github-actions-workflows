@@ -14,7 +14,7 @@ on:
 
 jobs:
   license-compliance:
-    uses: powerhome/github-actions-workflows/.github/workflows/ruby-gem.yml@main
+    uses: powerhome/github-actions-workflows/.github/workflows/ruby-gem.yml@<pinned-commit-sha>
     with:
       workdir: "${{ inputs.workdir }}"
 ```
