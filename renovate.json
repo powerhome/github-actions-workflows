@@ -1,17 +1,24 @@
 {
-  "extends": ["github>powerhome/renovate-config", "group:allNonMajor"],
+  "extends": [
+    "github>powerhome/renovate-config",
+    "github>powerhome/renovate-config:publication-age-actions",
+    "group:allNonMajor"
+  ],
+  "platformAutomerge": false,
   "lockFileMaintenance": {
-    "enabled": true,
-    "automerge": true
+    "enabled": true
+  },
+  "vulnerabilityAlerts": {
+    "description": "Renovate raises security updates without waiting for their release age, so a person reviews them.",
+    "automerge": false
   },
   "labels": ["dependencies"],
   "packageRules": [
     {
-      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
-      "automerge": true
-    },
-    {
-      "matchDepTypes": ["devDependencies"],
+      "description": "Automerge only new Action versions whose age comes from a GitHub Release's publication date. A digest update means an existing tag moved, which that date cannot detect, so a person reviews it.",
+      "matchManagers": ["github-actions"],
+      "matchDatasources": ["github-releases"],
+      "matchUpdateTypes": ["minor", "patch"],
       "automerge": true
     },
     {
